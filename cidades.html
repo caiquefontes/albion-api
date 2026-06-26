@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="icon" href="./assets/img/favicon.ico">
+
+  <title>Albion Prices - Cidades</title>
+
+  <!-- Principal CSS do Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <script src="https://kit.fontawesome.com/1768348432.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand font-logo" href="index.html">
+        <img class="align-bottom" src="./assets/img/icon.png" width="30" height="30" alt="">
+        Albion Prices
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Pesquisa</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="cidades.html">Cidades <span class="sr-only">(atual)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="FlipItems.html">Flip Items</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="text-center my-3">
+      <h2 class="font-logo">
+        <img class="align-bottom" src="./assets/img/icon.png" width="40" height="40" alt="">
+        Preços por Cidade</h2>
+      <p class="text-muted">Consulte os preços do item em todas as cidades principais</p>
+      <hr style="width: 300px;">
+    </div>
+
+    <div class="row">
+      <div class="col-md-8 offset-md-2">
+        <div class="card">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label>Item</label>
+                <select class="custom-select d-block w-100" id="items"></select>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label>Qualidade</label>
+                <select class="custom-select d-block w-100" id="qualidade">
+                  <option value="0">Todas</option>
+                  <option value="1">Normal</option>
+                  <option value="2">Bom</option>
+                  <option value="3">Excepcional</option>
+                  <option value="4">Excelente</option>
+                  <option value="5">Obra-prima</option>
+                </select>
+              </div>
+
+              <div class="col-md-12 mb-3">
+                <label>Cidades</label><br>
+                <select class="custom-select d-block w-100" id="locais" multiple="multiple">
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" onclick="pesquisarTabela()" type="submit">
+              <i class="fas fa-search"></i> Pesquisar
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="text-center my-4" style="display: none;">
+          <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Carregando...</span>
+          </div>
+          <p class="text-muted mt-2">Consultando preços...</p>
+        </div>
+
+        <!-- Tabela de Preços -->
+        <div class="table-responsive mt-4">
+          <table class="table table-striped table-bordered table-hover" id="tabela-precos">
+            <thead class="thead-dark">
+              <tr>
+                <th scope="col">Cidade</th>
+                <th scope="col" class="text-success">Venda (Mín)</th>
+                <th scope="col" class="text-success">Venda (Máx)</th>
+                <th scope="col" class="text-danger">Compra (Mín)</th>
+                <th scope="col" class="text-danger">Compra (Máx)</th>
+                <th scope="col" class="text-info">Qtd (7d)</th>
+                <th scope="col">Lucro (Mín)</th>
+                <th scope="col">Lucro (Máx)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="9" class="text-center text-muted">
+                  Selecione um item e clique em "Pesquisar" para ver os preços.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="my-5 pt-5 text-muted text-center text-small">
+      <p class="love">Made with <i class="fas fa-heart c-red"></i> by <a href="https://github.com/jvoliveira">João Vitor
+          Oliveira</a> | Powered by <a href="https://www.albion-online-data.com/">Albion Online Data</a></p>
+    </footer>
+  </div>
+
+  <!-- Testa conexão com a internet -->
+  <script>
+    if (!navigator.onLine) {
+      alert('Não será possível encontrar os itens desejados pois você não está conectado à internet');
+    }
+  </script>
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+    integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+    crossorigin="anonymous"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+
+  <script src="./assets/js/cidades.js"></script>
+
+</body>
+
+</html>
